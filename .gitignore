@@ -1,0 +1,18 @@
+# Terraform
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+crash.log
+terraform.tfvars
+*.auto.tfvars
+# keep .terraform.lock.hcl committed
+
+# Node
+node_modules/
+npm-debug.log
+
+# Misc
+.env
+.DS_Store

@@ -1,0 +1,34 @@
+backend:
+  replicaCount: 2
+  image:
+    repository: ""          # set by Jenkins: <account>.dkr.ecr.<region>.amazonaws.com/demo-app-backend
+    tag: latest
+    pullPolicy: IfNotPresent
+  service:
+    port: 5000
+  resources:
+    requests: { cpu: 50m, memory: 64Mi }
+    limits:   { cpu: 250m, memory: 128Mi }
+
+frontend:
+  replicaCount: 2
+  image:
+    repository: ""          # set by Jenkins: <account>.dkr.ecr.<region>.amazonaws.com/demo-app-frontend
+    tag: latest
+    pullPolicy: IfNotPresent
+  service:
+    port: 80
+  resources:
+    requests: { cpu: 50m, memory: 32Mi }
+    limits:   { cpu: 200m, memory: 64Mi }
+
+# Requires the AWS Load Balancer Controller (installed by terraform/02-eks)
+ingress:
+  enabled: true
+  className: alb
+  host: ""                  # leave empty to use the ALB DNS name; set a hostname when you have a domain
+  annotations:
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/target-type: ip
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP":80}]'
+    alb.ingress.kubernetes.io/healthcheck-path: /

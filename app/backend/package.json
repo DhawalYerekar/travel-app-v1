@@ -1,0 +1,11 @@
+{
+  "name": "demo-backend",
+  "version": "1.0.0",
+  "description": "Zero-dependency Node.js API serving static/dummy travel package data",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=18" }
+}

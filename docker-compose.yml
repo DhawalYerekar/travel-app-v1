@@ -1,0 +1,12 @@
+# Local smoke test before touching AWS:  docker compose up --build  ->  http://localhost:8080
+services:
+  backend:
+    build: ./app/backend
+    environment:
+      APP_VERSION: local
+  frontend:
+    build: ./app/frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend

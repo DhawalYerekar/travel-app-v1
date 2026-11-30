@@ -1,0 +1,2 @@
+jenkins_allowed_cidrs = ["YOUR.PUBLIC.IP.ADDR/32"]
+attach_admin_policy   = false # set true only if you want Jenkins to run the Terraform infra pipeline
