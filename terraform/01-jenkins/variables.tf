@@ -1,6 +1,6 @@
 variable "region" {
   type    = string
-  default = "ap-south-1"
+  default = "us-east-1"
 }
 
 variable "project" {
@@ -10,7 +10,7 @@ variable "project" {
 
 variable "instance_type" {
   type    = string
-  default = "t3.medium" # Jenkins + Docker builds need ~4 GB RAM
+  default = "t3.small" # Jenkins + Docker builds need ~4 GB RAM
 }
 
 variable "jenkins_allowed_cidrs" {

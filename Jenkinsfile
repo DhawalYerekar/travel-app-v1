@@ -11,7 +11,7 @@ pipeline {
     }
 
     environment {
-        AWS_REGION   = 'ap-south-1'
+        AWS_REGION   = 'ap-southeast-2'
         CLUSTER_NAME = 'demo-eks'
         PROJECT      = 'demo-app'          // matches ECR repo prefix: demo-app-backend / demo-app-frontend
         NAMESPACE    = 'demo-app'

@@ -16,7 +16,7 @@ pipeline {
     }
 
     environment {
-        AWS_REGION = 'ap-south-1'
+        AWS_REGION = 'ap-southeast-2'
         TF_DIR     = 'terraform/02-eks'
         TF_IN_AUTOMATION = 'true'
     }

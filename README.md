@@ -54,7 +54,7 @@ and it's a separate concern from bootstrapping.
 
 ## Prerequisites (on your laptop)
 
-- AWS account + admin-capable credentials (`aws configure`), region `ap-south-1` (change everywhere if you prefer another)
+- AWS account + admin-capable credentials (`aws configure`), region `ap-southeast-2` (change everywhere if you prefer another)
 - Terraform >= 1.10, AWS CLI v2, kubectl, Helm 3, Git, Docker (for the local test)
 - A GitHub repo (or any Git host Jenkins can reach)
 
@@ -109,7 +109,7 @@ cd ../02-eks
 cp terraform.tfvars.example terraform.tfvars     # paste jenkins_role_arn from step 4
 terraform init
 terraform apply
-aws eks update-kubeconfig --name demo-eks --region ap-south-1
+aws eks update-kubeconfig --name demo-eks --region ap-southeast-2
 kubectl get nodes
 kubectl -n kube-system get deployment aws-load-balancer-controller
 ```
